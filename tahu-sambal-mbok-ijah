@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tahu Sambal Mbok Ijah</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff6ec;
+            color: #333;
+        }
+        header {
+            background: #c0392b;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        section {
+            padding: 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+        .produk {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .harga {
+            font-size: 22px;
+            color: #c0392b;
+            font-weight: bold;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            margin-top: 15px;
+            padding: 15px;
+            width: 100%;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #219150;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #eee;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌶️ Tahu Sambal Mbok Ijah</h1>
+    <p>Pedas Gurih • Sambal Nendang • Bikin Nagih</p>
+</header>
+
+<section>
+    <div class="produk">
+        <h2>Pemesanan Tahu Sambal</h2>
+        <p>Tahu goreng hangat disiram sambal khas Mbok Ijah. Cocok untuk lauk, camilan, dan teman nasi.</p>
+        <p class="harga">Rp 2.000 / pcs</p>
+
+        <label>Nama Pemesan</label>
+        <input type="text" id="nama" placeholder="Masukkan nama Anda">
+
+        <label>Jumlah Pesanan</label>
+        <input type="number" id="jumlah" placeholder="Contoh: 10">
+
+        <label>Catatan (opsional)</label>
+        <textarea id="catatan" placeholder="Pedas, tidak pedas, dll"></textarea>
+
+        <button onclick="pesanWA()">Pesan via WhatsApp</button>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Tahu Sambal Mbok Ijah</p>
+</footer>
+
+<script>
+function pesanWA() {
+    var nama = document.getElementById("nama").value;
+    var jumlah = document.getElementById("jumlah").value;
+    var catatan = document.getElementById("catatan").value;
+
+    if(nama === "" || jumlah === "") {
+        alert("Nama dan jumlah pesanan wajib diisi!");
+        return;
+    }
+
+    var pesan = 
+        "Halo Mbok Ijah,%0A" +
+        "Saya mau pesan Tahu Sambal:%0A%0A" +
+        "Nama: " + nama + "%0A" +
+        "Jumlah: " + jumlah + " pcs%0A" +
+        "Catatan: " + catatan;
+
+    // GANTI nomor WhatsApp di bawah
+    var nomorWA = "6281234567890";
+
+    window.open("https://wa.me/" + nomorWA + "?text=" + pesan, "_blank");
+}
+</script>
+
+</body>
+</html>
